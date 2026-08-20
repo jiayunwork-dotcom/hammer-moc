@@ -36,25 +36,7 @@ func DefaultGravity() float64 {
 }
 
 func NewPipe(length, diameter, waveSpeed, friction float64) (Pipe, error) {
-	if length <= 0 {
-		return Pipe{}, ErrNonPositiveLength
-	}
-	if diameter <= 0 {
-		return Pipe{}, ErrNonPositiveDiameter
-	}
-	if waveSpeed <= 0 {
-		return Pipe{}, ErrNonPositiveWaveSpeed
-	}
-	if friction < 0 {
-		return Pipe{}, ErrNegativeFriction
-	}
-	return Pipe{
-		Length:    length,
-		Diameter:  diameter,
-		WaveSpeed: waveSpeed,
-		Friction:  friction,
-		Gravity:   DefaultGravity(),
-	}, nil
+	return commitPipe(length, diameter, waveSpeed, friction)
 }
 
 func (p Pipe) TravelTime() float64 {
