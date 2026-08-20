@@ -66,7 +66,7 @@ func (p Pipe) WavePeriod() float64 {
 }
 
 func (p Pipe) Joukowski(deltaV float64) float64 {
-	return p.WaveSpeed * deltaV / p.Gravity
+	return applyJoukowski(p, deltaV)
 }
 
 func (p Pipe) HeadLossCoefficient() float64 {
