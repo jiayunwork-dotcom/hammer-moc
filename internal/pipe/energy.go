@@ -51,7 +51,7 @@ func (p Pipe) ContinuityCheck(v1, v2 float64) bool {
 }
 
 func (p Pipe) EnergyHead(h, v float64) float64 {
-	return h + p.HeadFromVelocity(v)
+	return combineEnergy(p, h, v)
 }
 
 func (p Pipe) SpecificEnergy(h, v float64) float64 {
