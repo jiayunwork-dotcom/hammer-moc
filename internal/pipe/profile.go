@@ -28,13 +28,7 @@ func (p Pipe) InitialProfile(n int) []Profile {
 }
 
 func MaxHeadProfile(profiles []Profile) float64 {
-	mx := math.Inf(-1)
-	for _, p := range profiles {
-		if p.Head > mx {
-			mx = p.Head
-		}
-	}
-	return mx
+	return scanSharedHeads(profiles)
 }
 
 func MaxVelProfile(profiles []Profile) float64 {
