@@ -1,9 +1,7 @@
 package cli
 
 import (
-	"encoding/json"
 	"errors"
-	"fmt"
 	"io"
 	"math"
 	"os"
@@ -34,15 +32,7 @@ var (
 var stdinOverride io.Reader
 
 func ParseInput(r io.Reader) (Input, error) {
-	var in Input
-	dec := json.NewDecoder(r)
-	if err := dec.Decode(&in); err != nil {
-		if err == io.EOF {
-			return in, ErrEmptyInput
-		}
-		return in, fmt.Errorf("%w: %v", ErrInvalidJSON, err)
-	}
-	return in, nil
+	return commitParse(r)
 }
 
 func ReadFile(path string) (Input, error) {
