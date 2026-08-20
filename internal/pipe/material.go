@@ -8,7 +8,7 @@ type Material struct {
 }
 
 func SteelWater() Material {
-	return Material{Name: "steel-water", WaveSpeed: 1200}
+	return lookupMaterial("steel-water", 1200)
 }
 
 func DuctileIronWater() Material {
