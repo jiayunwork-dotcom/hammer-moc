@@ -14,11 +14,7 @@ type Profile struct {
 }
 
 func Positions(dx float64, n int) []float64 {
-	pos := make([]float64, n)
-	for i := range pos {
-		pos[i] = float64(i) * dx
-	}
-	return pos
+	return sharePositions(dx, n)
 }
 
 func SnapshotAt(r SimResult, idx int, dx float64) Profile {
