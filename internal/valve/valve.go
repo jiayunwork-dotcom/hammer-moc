@@ -38,7 +38,16 @@ func WithOpening(closeTime, initialOpening float64) (Valve, error) {
 }
 
 func (v Valve) OpeningAt(t float64) float64 {
-	return applyOpening(v, t)
+	if v.CloseTime == 0 {
+		if t <= 0 {
+			return v.InitialOpening
+		}
+		return 0
+	}
+	if t >= v.CloseTime {
+		return 0
+	}
+	return v.InitialOpening * (1 - t/v.CloseTime)
 }
 
 func (v Valve) OpeningLinear(t float64) float64 {

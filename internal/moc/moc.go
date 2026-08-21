@@ -150,7 +150,10 @@ func (s SimConfig) Run() (SimResult, error) {
 		valveHeads = append(valveHeads, hv)
 		valveVelocities = append(valveVelocities, vv)
 
-		peak, peakT = recordPeak(peak, hv, t, peakT)
+		if hv > peak {
+			peak = hv
+			peakT = t
+		}
 		// second peak near 4L/a (after first reflection cycle)
 		if secondPeak == 0 && t > s.Pipe.WavePeriod()*0.75 {
 			if hv > valveHeads[len(valveHeads)-3] && hv > prevH[n-1] {
